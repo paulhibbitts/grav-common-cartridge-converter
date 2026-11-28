@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $uploadErrors = [
     UPLOAD_ERR_INI_SIZE   => 'File exceeds the server upload size limit.',
     UPLOAD_ERR_FORM_SIZE  => 'File exceeds the form size limit.',
-    UPLOAD_ERR_PARTIAL    => 'File was only partially uploaded — please try again.',
+    UPLOAD_ERR_PARTIAL    => 'File was only partially uploaded – please try again.',
     UPLOAD_ERR_NO_FILE    => 'No file was selected.',
     UPLOAD_ERR_NO_TMP_DIR => 'Server is missing a temporary directory.',
     UPLOAD_ERR_CANT_WRITE => 'Server failed to write the upload to disk.',
@@ -29,7 +29,7 @@ $uploadErrors = [
 // When post_max_size is exceeded, PHP empties $_FILES and $_POST entirely
 if (empty($_FILES) && isset($_SERVER['CONTENT_LENGTH']) && (int)$_SERVER['CONTENT_LENGTH'] > 0) {
     $serverMax = ini_get('post_max_size');
-    showError('The server rejected the upload — the file likely exceeds the server post_max_size limit (' . $serverMax . '). Contact your host to increase it.');
+    showError('The web server rejected the upload – the file likely exceeds the web server post_max_size limit (' . $serverMax . '). Contact your host to increase it.');
 }
 
 $fileError = $_FILES['imscc']['error'] ?? UPLOAD_ERR_NO_FILE;

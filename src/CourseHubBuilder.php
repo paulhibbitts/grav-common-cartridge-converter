@@ -119,7 +119,7 @@ class CourseHubBuilder
             if ($remoteCount > 100) {
                 $this->skipImageDownload = true;
                 $this->converter         = new ContentConverter($this->parser->dir, true, $this->skipFiles, $this->portableMarkdown);
-                $this->warnings[]        = "Course has $remoteCount remote images — too many to download reliably in a web request. Images will use remote URLs instead. Enable \"Skip image download\" to suppress this message.";
+                $this->warnings[]        = "Course has $remoteCount remote images – too many to download reliably in a web request. Images will use remote URLs instead. Enable \"Skip image download\" to suppress this message.";
             }
         }
 
@@ -581,7 +581,7 @@ class CourseHubBuilder
                 $this->attachmentFiles[$zipPath] = $filePath;
                 $body = "[$cleanedTitle]($linkPath)\n";
             } else {
-                $body = "> **$cleanedTitle** — attached file not included (see conversion-notes.txt)\n";
+                $body = "> **$cleanedTitle** – attached file not included (see conversion-notes.txt)\n";
             }
             $this->attachmentCount++;
         } else {
@@ -681,7 +681,7 @@ class CourseHubBuilder
         if ($p->courseImagePath) {
             $lines[] = '  Course image: ' . $this->courseImageFolder() . '/' . basename($p->courseImagePath);
         } elseif ($p->courseImageUrl) {
-            $lines[] = '  Course image: ' . $p->courseImageUrl . ' (external URL — not included in ZIP)';
+            $lines[] = '  Course image: ' . $p->courseImageUrl . ' (external URL – not included in ZIP)';
         }
         $lines[] = '';
 
@@ -815,7 +815,7 @@ class CourseHubBuilder
             ? 'Standard Markdown (no Helios shortcodes)'
             : 'Course hub (shortcodes + full frontmatter)');
         $lines[] = '  Attached files:  ' . ($this->skipFiles ? 'skipped' : 'included in ZIP under files/');
-        $lines[] = '  Image download:  ' . ($this->skipImageDownload ? 'skipped — images kept as remote URLs' : 'downloaded and bundled in ZIP');
+        $lines[] = '  Image download:  ' . ($this->skipImageDownload ? 'skipped – images kept as remote URLs' : 'downloaded and bundled in ZIP');
         $lines[] = '  Numbered titles: ' . ($this->stripTitleNumbering ? 'cleaned up (leading numbering stripped)' : 'left as-is');
         $lines[] = '  Essentials page: ' . ($this->includeEssentials ? 'included' : 'not included');
         $lines[] = '  Resources page:  ' . ($this->includeResources ? 'included' : 'not included');
@@ -841,7 +841,7 @@ class CourseHubBuilder
         $lines[] = '  - LTI tool links appear as plain links to the original tool; authentication context is not preserved.';
         if ($this->portableMarkdown) {
             $lines[] = '  - Internal cross-reference links use Grav-style absolute paths (e.g. /modules/some-page)';
-            $lines[] = '    and will not resolve outside a Grav site — check/update these manually if publishing';
+            $lines[] = '    and will not resolve outside a Grav site – check/update these manually if publishing';
             $lines[] = '    to another platform';
         }
         $lines[] = '';
@@ -1002,7 +1002,7 @@ class CourseHubBuilder
         }
 
         if ($this->imageFailures > 0 && microtime(true) >= $deadline) {
-            $this->warnings[] = 'Image download time limit reached — some remote images were skipped. Use "Skip image download" to keep remote URLs instead.';
+            $this->warnings[] = 'Image download time limit reached – some remote images were skipped. Use "Skip image download" to keep remote URLs instead.';
         }
     }
 

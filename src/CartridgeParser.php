@@ -143,7 +143,7 @@ class CartridgeParser
         $loaded = $dom->load($manifest);
         libxml_clear_errors();
         if (!$loaded) {
-            $this->warnings[] = 'Could not parse imsmanifest.xml — module structure may be incomplete.';
+            $this->warnings[] = 'Could not parse imsmanifest.xml – module structure may be incomplete.';
             return;
         }
 

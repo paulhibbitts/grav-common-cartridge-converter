@@ -45,7 +45,7 @@ Conversion Settings
   Destination:     Open Course Space
   Format:          Course hub (shortcodes + full frontmatter)
   Attached files:  skipped
-  Image download:  skipped — images kept as remote URLs
+  Image download:  skipped – images kept as remote URLs
   Numbered titles: cleaned up (leading numbering stripped)
   Essentials page: included
   Resources page:  included

@@ -1,9 +1,22 @@
 <?php
+// Quick run over a folder of course exports: converts each one and reports its title, modules and any warnings
+// or errors (it doesn't compare the output – that's what tests/check.php does).
+//   php cli-test.php [folder]      (default: the "cc-test imports" folder on the Desktop)
+// Only from the command line: on the web server it does nothing.
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
 require_once __DIR__ . '/vendor/autoload.php';
 use CH\CartridgeParser;
 use CH\CourseHubBuilder;
 
-$files = glob('/Users/paulhibbitts/Desktop/cc-test imports/*.{imscc,zip}', GLOB_BRACE);
+$folder = $argv[1] ?? getenv('HOME') . '/Desktop/cc-test imports';
+$files = glob(rtrim($folder, '/') . '/*.{imscc,zip}', GLOB_BRACE);
+if (!$files) {
+    fwrite(STDERR, "No .imscc or .zip files in: $folder\n");
+    exit(1);
+}
 sort($files);
 
 $pass = 0; $fail = 0;

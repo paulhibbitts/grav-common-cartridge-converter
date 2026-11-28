@@ -22,6 +22,13 @@ $checks = [
     'teaching-online-helios' => ['course' => 'introduction-to-teaching-online.imscc', 'destination' => 'helios', 'portable' => false],
     'teaching-online-standard-markdown' => ['course' => 'introduction-to-teaching-online.imscc', 'destination' => 'open-course-space', 'portable' => true],
     'digital-animation-open-course-space' => ['course' => 'digital-animation.imscc', 'destination' => 'open-course-space', 'portable' => false],
+    // the same course exported as Common Cartridge 1.3 (for Canvas and Sakai) and 1.1 (for Moodle and Blackboard)
+    'openmed-cc-1-3-open-course-space' => ['course' => 'openmed-cc-1-3.imscc', 'destination' => 'open-course-space', 'portable' => false],
+    'openmed-cc-1-1-open-course-space' => ['course' => 'openmed-cc-1-1.imscc', 'destination' => 'open-course-space', 'portable' => false],
+    'ally-workshop-helios' => ['course' => 'ally-accessibility-workshop.imscc', 'destination' => 'helios', 'portable' => false],
+    'peer-assessment-open-course-space' => ['course' => 'peer-assessment-training.imscc', 'destination' => 'open-course-space', 'portable' => false],
+    // the smallest case: one page that no module links to
+    'single-page-open-course-space' => ['course' => 'single-page.imscc', 'destination' => 'open-course-space', 'portable' => false],
 ];
 
 $update = in_array('--update', $argv, true);

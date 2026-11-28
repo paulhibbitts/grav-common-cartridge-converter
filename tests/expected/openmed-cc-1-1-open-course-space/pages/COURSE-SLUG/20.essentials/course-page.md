@@ -1,0 +1,13 @@
+---
+title: 'Essentials'
+published: true
+taxonomy:
+    category: docs
+navigation:
+    toc_position: hidden
+---
+
+## OPENMED Course
+
+> [!TIP]
+> Add a course description, instructor name(s), and contact information here.

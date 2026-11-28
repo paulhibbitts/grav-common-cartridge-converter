@@ -1,0 +1,50 @@
+Common Cartridge Conversion Notes
+=================================
+Generated: DATE
+
+Course Metadata
+---------------
+  Title:   OPENMED Course
+  Code:    (none)
+  License: (not specified)
+
+Structure
+---------
+  Modules:    7
+  Wiki pages: 69
+  Pages created: 61
+
+Dropped Content
+---------------
+  None.
+
+Next Steps
+----------
+  1. Copy the course folder from inside the extracted pages folder into
+     your Open Course Space site's user/pages/ directory
+  2. To set its place on the Courses page, add a number to the front of the
+     folder name (such as 05.); add a sentence about the course for its card
+     as its Description, on the course's Course tab in Admin (or in course.md)
+  3. No course image was found. To show one on the course's card and above
+     its pages, add a headerimage folder to the course folder, with a wide
+     image (such as 1600 × 400) and a default.md page, as in the skeleton's
+     example courses
+  4. Review this file for any warnings or manual fixes needed
+
+Conversion Settings
+-------------------
+  Destination:     Open Course Space
+  Format:          Course hub (shortcodes + full frontmatter)
+  Attached files:  skipped
+  Image download:  skipped – images kept as remote URLs
+  Numbered titles: cleaned up (leading numbering stripped)
+  Essentials page: included
+  Resources page:  included
+  Syllabus page:   included
+
+Known Limitations
+-----------------
+  - Quizzes and discussions are not supported and have been dropped.
+  - Internal Canvas page links are rewritten to the converted page when the target is included in this course; otherwise the link points to "#" as a placeholder.
+  - LTI tool links appear as plain links to the original tool; authentication context is not preserved.
+

@@ -18,7 +18,7 @@ header('Content-Type: application/json');
 // ── Upload validation ──────────────────────────────────────────────────────
 
 if (empty($_FILES) && isset($_SERVER['CONTENT_LENGTH']) && (int)$_SERVER['CONTENT_LENGTH'] > 0) {
-    sendError(400, 'The server rejected the upload — the file likely exceeds the server post_max_size limit.');
+    sendError(400, 'The web server rejected the upload – the file likely exceeds the web server post_max_size limit.');
 }
 
 $fileError = $_FILES['imscc']['error'] ?? UPLOAD_ERR_NO_FILE;

@@ -8,7 +8,7 @@ Course Metadata
   Code:    Introduction to Teaching Online
   License: CC BY-NC-SA 4.0
   License URL: https://creativecommons.org/licenses/by-nc-sa/4.0/
-  Course image: https://images.unsplash.com/photo-1531297484001-80022131f5a1?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjc1NjI5fQ&utm_medium=referral&utm_source=canvas-prod&w=262&h=146&crop=faces%2Centropy&fit=crop&fm=jpg&cs=tinysrgb&q=80 (external URL — not included in ZIP)
+  Course image: https://images.unsplash.com/photo-1531297484001-80022131f5a1?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjc1NjI5fQ&utm_medium=referral&utm_source=canvas-prod&w=262&h=146&crop=faces%2Centropy&fit=crop&fm=jpg&cs=tinysrgb&q=80 (external URL – not included in ZIP)
 
 Structure
 ---------
@@ -77,7 +77,7 @@ Conversion Settings
   Destination:     Open Course Space
   Format:          Course hub (shortcodes + full frontmatter)
   Attached files:  skipped
-  Image download:  skipped — images kept as remote URLs
+  Image download:  skipped – images kept as remote URLs
   Numbered titles: cleaned up (leading numbering stripped)
   Essentials page: included
   Resources page:  included
