@@ -32,9 +32,9 @@ credits every course. To test a new case, add a check to the `$checks` list in `
 
 ## All test courses
 
-The full exports of all 35 test courses (1.5 GB, most not openly licensed, so never add them to this repo) are in the
-`cc-test imports` folder on Paul's iCloud. Ask Paul to put it on the Desktop, then run every course through the
-converter and look for errors and warnings:
+The full exports of all 35 test courses (1.5 GB, most not openly licensed, so never add them here) are kept
+outside this repo, in `~/Desktop/cc-test imports`. To run every course through the converter and look for errors
+and warnings:
 
 ```bash
 php cli-test.php
