@@ -224,7 +224,8 @@
     <form method="POST" action="convert.php" enctype="multipart/form-data" id="convert-form">
 
       <div class="drop-zone border-2 border-dashed border-stone-300 dark:border-stone-600 rounded-lg py-5 px-8 text-center cursor-pointer bg-stone-50 dark:bg-[#1e2023] transition-colors duration-150 hover:border-teal-400 dark:hover:border-teal-500 hover:bg-teal-50 dark:hover:bg-[#2a2340]" id="drop-zone" role="button" tabindex="0" aria-label="Upload file – click or press Enter to browse">
-        <div class="text-[2rem] mb-2" aria-hidden="true">⬆</div>
+        <!-- an upload icon in the page's own colour, matching the download icon on the button -->
+        <div class="flex justify-center mb-2 text-teal-700 dark:text-teal-400" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/></svg></div>
         <p class="text-[16px] font-medium mb-1">Drop your .imscc or .zip file here</p>
         <p class="text-[16px] text-stone-500 dark:text-stone-400">or click to browse – max 500 MB</p>
         <input type="file" name="imscc" id="file-input" accept=".imscc,.zip" class="hidden">
@@ -352,7 +353,7 @@
     <details class="mt-6 border-t border-stone-200 dark:border-stone-700 pt-4">
       <summary class="text-[16px] text-stone-500 dark:text-stone-400 cursor-pointer select-none hover:text-stone-600 dark:hover:text-stone-300">What exactly does this do?</summary>
       <div class="tech-summary-body mt-3 text-[16px] text-stone-500 dark:text-stone-400 leading-[1.7]">
-        <p>It's a self-contained PHP web app running on the server. You upload a Common Cartridge <code>.imscc</code> export, it parses the module structure and converts wiki page content to Markdown, then hands you back a ZIP ready to drop into Grav.</p>
+        <p>It's a self-contained PHP web app running on the web server. You upload a Common Cartridge <code>.imscc</code> export, it parses the module structure and converts wiki page content to Markdown, then hands you back a ZIP ready to drop into Grav.</p>
         <p>Toggle <strong>Standard Markdown</strong> above and shortcodes/frontmatter switch to plain-Markdown equivalents – GFM alert blocks instead of callout shortcodes, a real <code>&lt;iframe&gt;</code> embed instead of <code>[youtube]</code>, no Grav-specific frontmatter – so the output works outside Grav too.</p>
         <p><strong>What's converted?</strong></p>
         <ol>
@@ -367,7 +368,7 @@
         <p><strong>Can I embed a single page elsewhere?</strong><br>
         Yes – add <code>?embedded=true</code> (or <code>?chromeless=true</code>) to any page's URL for a content-only view, with no site header, sidebar, or navigation – ready to drop into an iframe inside an LMS like Canvas, Moodle, or Brightspace.</p>
         <p><strong>What happens to your file?</strong><br>
-        The <code>.imscc</code> is extracted to a server temp directory, parsed, converted, and packaged. The temp files are immediately deleted after the ZIP is streamed to your browser – nothing is stored on the server.</p>
+        The <code>.imscc</code> is extracted to a temporary folder on the web server, parsed, converted, and packaged. The temp files are immediately deleted after the ZIP is streamed to your browser – nothing is stored on the web server.</p>
       </div>
     </details>
   </div>
@@ -393,7 +394,7 @@
     Starting from scratch? Try the <a href="https://docsify-site-creator.hibbittsdesign.org/" class="underline underline-offset-2">Docsify Site Creator</a>.
   </div>
   <div class="text-[16px] text-stone-500 dark:text-stone-400 text-center mt-4 mb-4 max-w-[60ch] mx-auto">
-    Uploaded files are processed in a temporary directory and deleted immediately after conversion. Nothing is permanently stored on the server.
+    Uploaded files are processed in a temporary directory and deleted immediately after conversion. Nothing is permanently stored on the web server.
   </div>
 
   <div class="text-[16px] text-stone-500 dark:text-stone-400 text-center mt-4 max-w-[60ch] mx-auto">
@@ -741,7 +742,7 @@ previewBtn.addEventListener('click', async () => {
   } catch (e) {
     showPreviewError(e.name === 'AbortError'
       ? 'Preview timed out – this file may be too large to preview on this web host. Try "Convert & Download ZIP" instead, or self-host this open-source tool for large files.'
-      : 'Preview failed – could not reach the server.');
+      : 'Preview failed – could not reach the web server.');
   } finally {
     clearTimeout(timeout);
     previewBtn.disabled = fileInput.files.length === 0;
