@@ -11,7 +11,10 @@ require_once __DIR__ . '/vendor/autoload.php';
 use CH\CartridgeParser;
 use CH\CourseHubBuilder;
 
-$folder = $argv[1] ?? getenv('HOME') . '/Desktop/cc-test imports';
+$folder = getenv('HOME') . '/Desktop/cc-test imports';
+if (isset($argv[1])) {
+    $folder = $argv[1];
+}
 $files = glob(rtrim($folder, '/') . '/*.{imscc,zip}', GLOB_BRACE);
 if (!$files) {
     fwrite(STDERR, "No .imscc or .zip files in: $folder\n");
@@ -67,7 +70,13 @@ foreach ($files as $file) {
         new RecursiveDirectoryIterator($tmpDir, RecursiveDirectoryIterator::SKIP_DOTS),
         RecursiveIteratorIterator::CHILD_FIRST
     );
-    foreach ($it as $f) $f->isDir() ? rmdir($f->getRealPath()) : unlink($f->getRealPath());
+    foreach ($it as $f) {
+        if ($f->isDir()) {
+            rmdir($f->getRealPath());
+        } else {
+            unlink($f->getRealPath());
+        }
+    }
     rmdir($tmpDir);
 
     echo "\n";

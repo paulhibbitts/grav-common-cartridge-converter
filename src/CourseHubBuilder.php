@@ -77,7 +77,9 @@ class CourseHubBuilder
     // Helpers::stripLeadingNumbering() for what gets stripped and why.
     private function cleanTitle(string $title): string
     {
-        $title = $this->stripTitleNumbering ? Helpers::stripLeadingNumbering($title) : $title;
+        if ($this->stripTitleNumbering) {
+            $title = Helpers::stripLeadingNumbering($title);
+        }
         // a title is a name, not a sentence: a full stop at its end goes ("Reflection models." → "Reflection models"),
         // but not an ellipsis ("What's next...")
         $title = preg_replace('/(?<!\.)\.\s*$/u', '', trim($title));
@@ -183,7 +185,10 @@ class CourseHubBuilder
             return;
         }
 
-        $desc = $this->parser->courseTitle ? "\ndescription: '" . Helpers::yamlEscape($this->parser->courseTitle) . "'" : '';
+        $desc = '';
+        if ($this->parser->courseTitle) {
+            $desc = "\ndescription: '" . Helpers::yamlEscape($this->parser->courseTitle) . "'";
+        }
         // the course image, which createZip() puts beside course.md, as the course card's image (Card
         // Image in Admin), shown in the course's sidebar too (Show Card Image in Course Sidebar), so the
         // course has its banner inside it, as Open Course Space shows its header image
@@ -236,7 +241,10 @@ class CourseHubBuilder
         $introModule = null;
         $contentModules = $modules;
 
-        $firstTitle = strtolower($modules[0]['title'] ?? '');
+        $firstTitle = '';
+        if (isset($modules[0]['title'])) {
+            $firstTitle = strtolower($modules[0]['title']);
+        }
         foreach (self::$introKeywords as $kw) {
             if (strpos($firstTitle, $kw) !== false) {
                 $introModule    = $modules[0];
@@ -250,9 +258,12 @@ class CourseHubBuilder
         $this->buildHomePage($introModule);
 
         // Filter out belt-earned checkpoint modules.
-        $realModules = array_values(array_filter($contentModules, fn($m) =>
-            !$this->isBeltEarned($m)
-        ));
+        $realModules = [];
+        foreach ($contentModules as $m) {
+            if (!$this->isBeltEarned($m)) {
+                $realModules[] = $m;
+            }
+        }
 
         if (count($realModules) === 1) {
             // Single module: flatten child pages directly under 30.modules/ to avoid an
@@ -289,10 +300,18 @@ class CourseHubBuilder
             return;
         }
 
-        [$landingItem, $childItems] = $this->splitItems($mod);
+        $split       = $this->splitItems($mod);
+        $landingItem = $split[0];
+        $childItems  = $split[1];
 
-        $landingHtml = $landingItem ? $this->getWikiHtml($landingItem) : '';
-        $landingBody = $landingHtml ? $this->convertAndCollectImages($landingHtml, $base) : '';
+        $landingHtml = '';
+        if ($landingItem) {
+            $landingHtml = $this->getWikiHtml($landingItem);
+        }
+        $landingBody = '';
+        if ($landingHtml) {
+            $landingBody = $this->convertAndCollectImages($landingHtml, $base);
+        }
         if ($landingItem) $this->registerRoute($landingItem['slug'], "$base/course-page.md");
 
         $title = Helpers::yamlEscape($this->cleanTitle($mod['title']));
@@ -336,9 +355,11 @@ class CourseHubBuilder
     private function buildModuleListing(): void
     {
         $base = "$this->courseBase/$this->modulesFolder";
-        $fm   = $this->portableMarkdown
-            ? "---\ntitle: Modules\n---\n"
-            : "---\ntitle: Modules\npublished: true\ndescription: 'Below are the modules available for this course.'\ntaxonomy:\n    category: docs\nnavigation:\n    toc_position: hidden\n---\n";
+        if ($this->portableMarkdown) {
+            $fm = "---\ntitle: Modules\n---\n";
+        } else {
+            $fm = "---\ntitle: Modules\npublished: true\ndescription: 'Below are the modules available for this course.'\ntaxonomy:\n    category: docs\nnavigation:\n    toc_position: hidden\n---\n";
+        }
         $this->addFile("$base/module.md", $fm);
     }
 
@@ -351,10 +372,18 @@ class CourseHubBuilder
         $landingItem = null;
         $childItems  = [];
 
-        [$landingItem, $childItems] = $this->splitItems($mod);
+        $split       = $this->splitItems($mod);
+        $landingItem = $split[0];
+        $childItems  = $split[1];
 
-        $landingHtml = $landingItem ? $this->getWikiHtml($landingItem) : '';
-        $landingBody = $landingHtml ? $this->convertAndCollectImages($landingHtml, $base) : '';
+        $landingHtml = '';
+        if ($landingItem) {
+            $landingHtml = $this->getWikiHtml($landingItem);
+        }
+        $landingBody = '';
+        if ($landingHtml) {
+            $landingBody = $this->convertAndCollectImages($landingHtml, $base);
+        }
         $landingBody .= $this->ltiWarning($items);
         if ($landingItem) $this->registerRoute($landingItem['slug'], "$base/course-page.md");
 
@@ -381,18 +410,31 @@ class CourseHubBuilder
         $base      = "$this->courseBase/$this->modulesFolder/$modFolder";
 
         $items = $mod['items'];
-        [$landingItem, $childItems] = $this->splitItems($mod);
+        $split       = $this->splitItems($mod);
+        $landingItem = $split[0];
+        $childItems  = $split[1];
 
         // a module of attached files only, all skipped, would be empty, so it's left out (and listed in the notes)
-        $onlyFiles = count($items) > 0 && count(array_filter($items, fn($i) => $i['type'] !== 'Attachment')) === 0;
+        $onlyFiles = count($items) > 0;
+        foreach ($items as $i) {
+            if ($i['type'] !== 'Attachment') {
+                $onlyFiles = false;
+            }
+        }
         if ($onlyFiles && $this->skipFiles) {
             $this->fileOnlyModules[] = $this->cleanTitle($mod['title']);
             return;
         }
 
         // Chapter landing page
-        $landingHtml = $landingItem ? $this->getWikiHtml($landingItem) : '';
-        $landingBody = $landingHtml ? $this->convertAndCollectImages($landingHtml, $base) : '';
+        $landingHtml = '';
+        if ($landingItem) {
+            $landingHtml = $this->getWikiHtml($landingItem);
+        }
+        $landingBody = '';
+        if ($landingHtml) {
+            $landingBody = $this->convertAndCollectImages($landingHtml, $base);
+        }
         $landingBody .= $this->ltiWarning($items);
         if ($landingItem) $this->registerRoute($landingItem['slug'], "$base/course-page.md");
 
@@ -402,14 +444,19 @@ class CourseHubBuilder
             $only = $childItems[0];
             if ($only['type'] === 'WikiPage') {
                 $childHtml   = $this->getWikiHtml($only);
-                $landingBody = $childHtml ? $this->convertAndCollectImages($childHtml, $base) : '';
+                $landingBody = '';
+                if ($childHtml) {
+                    $landingBody = $this->convertAndCollectImages($childHtml, $base);
+                }
                 // the module's card description then comes from this page too
                 $landingHtml = $childHtml;
                 $this->registerRoute($only['slug'], "$base/course-page.md");
                 $childItems  = [];
             } elseif ($only['type'] === 'ExternalUrl') {
-                $url = $only['url'] ?? '';
-                $landingBody = $url ? "[{$this->cleanTitle($only['title'])}]($url)\n" : '';
+                $landingBody = '';
+                if (!empty($only['url'])) {
+                    $landingBody = '[' . $this->cleanTitle($only['title']) . '](' . $only['url'] . ")\n";
+                }
                 $childItems  = [];
                 $this->externalUrlCount++;
             }
@@ -426,7 +473,10 @@ class CourseHubBuilder
         }
 
         $title    = Helpers::yamlEscape($this->cleanTitle($mod['title']));
-        $desc     = $landingBody ? Helpers::yamlEscape($this->cardDescription($landingHtml ?: '')) : '';
+        $desc     = '';
+        if ($landingBody) {
+            $desc = Helpers::yamlEscape($this->cardDescription($landingHtml ?: ''));
+        }
         $extras   = $desc ? ["description: '$desc'"] : [];
         $fm       = $this->pageFrontmatter($title, $extras);
         $landingBody = $this->withTitleHeading($this->cleanTitle($mod['title']), trim($landingBody));
@@ -526,15 +576,19 @@ class CourseHubBuilder
         $cleanedTitle = $this->cleanTitle($item['title']);
 
         // Strip file extension from attachment titles (e.g. "Report.pdf" → "Report") for clean slugs
-        $titleForSlug = $item['type'] === 'Attachment'
-            ? preg_replace('/\.[a-zA-Z0-9]{2,5}$/', '', $cleanedTitle)
-            : $cleanedTitle;
+        $titleForSlug = $cleanedTitle;
+        if ($item['type'] === 'Attachment') {
+            $titleForSlug = preg_replace('/\.[a-zA-Z0-9]{2,5}$/', '', $cleanedTitle);
+        }
         $slug      = Helpers::slugify($titleForSlug);
         $slug      = $this->uniqueSlug($moduleBase, $slug);
         $folder    = Helpers::numberedFolder($n, $slug);
         $path      = "$moduleBase/$folder/course-page.md";
         $title   = Helpers::yamlEscape($cleanedTitle);
-        $extras  = $item['group'] ? ["group: '" . Helpers::yamlEscape($item['group']) . "'"] : [];
+        $extras  = [];
+        if ($item['group']) {
+            $extras[] = "group: '" . Helpers::yamlEscape($item['group']) . "'";
+        }
 
         // A page's card (under "In this module") gets the same kind of description as a module's,
         // so it isn't left to Grav's automatic summary, which is cut short and includes headings
@@ -551,13 +605,21 @@ class CourseHubBuilder
             $this->registerRoute($item['slug'], $path);
             $html  = $this->getWikiHtml($item);
             $pageFolder = dirname($path); // e.g. pages/30.modules/01.mod/01.child
-            $body  = $html ? $this->convertAndCollectImages($html, $pageFolder) : '';
+            $body  = '';
+            if ($html) {
+                $body = $this->convertAndCollectImages($html, $pageFolder);
+            }
         } elseif ($item['type'] === 'ExternalUrl') {
-            $url  = $item['url'] ?? '';
-            $body = $url ? $this->externalUrlBody($url, $cleanedTitle) : '';
+            $body = '';
+            if (!empty($item['url'])) {
+                $body = $this->externalUrlBody($item['url'], $cleanedTitle);
+            }
             $this->externalUrlCount++;
         } elseif ($item['type'] === 'Attachment') {
-            $filePath = $item['filePath'] ?? '';
+            $filePath = '';
+            if (isset($item['filePath'])) {
+                $filePath = $item['filePath'];
+            }
             if ($filePath && !$this->skipFiles) {
                 // Grav reads "name:value" in an address as a parameter (as in /chromeless:true),
                 // so a file name with a colon could never be opened; a hyphen is used instead
@@ -608,9 +670,10 @@ class CourseHubBuilder
             $body .= "**Course Code:** " . $p->courseCode . "\n\n";
         }
         if ($p->license) {
-            $licenseText = $p->licenseUrl
-                ? "[{$p->license}]({$p->licenseUrl})"
-                : $p->license;
+            $licenseText = $p->license;
+            if ($p->licenseUrl) {
+                $licenseText = "[{$p->license}]({$p->licenseUrl})";
+            }
             $body .= "**License:** " . $licenseText . "\n\n";
         }
 
@@ -657,15 +720,17 @@ class CourseHubBuilder
         $this->addFile("$base/course-page.md", $fm . $body);
     }
 
+    // Adds a title underlined with dashes to the conversion notes
+    private function addNotesHeader(array &$lines, string $title): void
+    {
+        $lines[] = $title;
+        $lines[] = str_repeat('-', strlen($title));
+    }
+
     private function buildConversionNotes(): void
     {
         $p    = $this->parser;
         $lines = [];
-
-        $addHeader = function (string $title) use (&$lines) {
-            $lines[] = $title;
-            $lines[] = str_repeat('-', strlen($title));
-        };
 
         $title = 'Common Cartridge Conversion Notes';
         $lines[] = $title;
@@ -673,7 +738,7 @@ class CourseHubBuilder
         $lines[] = 'Generated: ' . date('Y-m-d');
         $lines[] = '';
 
-        $addHeader('Course Metadata');
+        $this->addNotesHeader($lines, 'Course Metadata');
         $lines[] = '  Title:   ' . ($p->courseTitle ?: '(none)');
         $lines[] = '  Code:    ' . ($p->courseCode  ?: '(none)');
         $lines[] = '  License: ' . ($p->license     ?: '(not specified)');
@@ -685,17 +750,25 @@ class CourseHubBuilder
         }
         $lines[] = '';
 
-        $addHeader('Structure');
+        $this->addNotesHeader($lines, 'Structure');
         $lines[] = '  Modules:    ' . count($p->modules);
         $lines[] = '  Wiki pages: ' . count($p->wikiPages);
         $lines[] = '  Pages created: ' . $this->pageCount;
         $imageCount = count($this->pendingImages);
         if ($imageCount > 0) {
             if ($this->skipImageDownload) {
-                $localCount = count(array_filter($this->pendingImages, fn($i) => $i['localPath'] !== null));
+                $localCount = 0;
+                foreach ($this->pendingImages as $i) {
+                    if ($i['localPath'] !== null) {
+                        $localCount++;
+                    }
+                }
                 $lines[] = '  Images: ' . $localCount . ' local (included in ZIP); external images use remote URLs';
             } else {
-                $failNote = $this->imageFailures > 0 ? '; ' . $this->imageFailures . ' failed (see warnings)' : '';
+                $failNote = '';
+                if ($this->imageFailures > 0) {
+                    $failNote = '; ' . $this->imageFailures . ' failed (see warnings)';
+                }
                 $lines[] = '  Images: ' . count($this->imageData) . ' downloaded and included in ZIP' . $failNote;
             }
         }
@@ -714,7 +787,7 @@ class CourseHubBuilder
         }
         $lines[] = '';
 
-        $addHeader('Dropped Content');
+        $this->addNotesHeader($lines, 'Dropped Content');
         if (empty($this->droppedByType)) {
             $lines[] = '  None.';
         } else {
@@ -729,7 +802,7 @@ class CourseHubBuilder
         // Wiki pages that no module links to aren't converted (Canvas keeps every page a course
         // has ever had), so name them here, in case one is still wanted
         if (!empty($p->unlinkedPages)) {
-            $addHeader('Pages Not in Any Module');
+            $this->addNotesHeader($lines, 'Pages Not in Any Module');
             $lines[] = '  These pages are in the export but not in any module, so they were left';
             $lines[] = '  out (Canvas keeps every page a course has had, including old drafts). To';
             $lines[] = '  include one, add it to a module in your LMS and export again, or copy its';
@@ -746,7 +819,7 @@ class CourseHubBuilder
             $lines[] = '';
         }
 
-        $addHeader('Next Steps');
+        $this->addNotesHeader($lines, 'Next Steps');
         // the course image, if the export has one (it's used on the course's card and above its pages)
         $hasCourseImage = $p->courseImagePath && file_exists($p->courseImagePath);
         // Each step is a list of lines; they're numbered below, so a step can be left out (such as the
@@ -802,7 +875,7 @@ class CourseHubBuilder
         }
         $lines[] = '';
 
-        $addHeader('Conversion Settings');
+        $this->addNotesHeader($lines, 'Conversion Settings');
         $destinationName = 'Grav Helios Course Hub';
         if ($this->destination === 'open-course-space') {
             $destinationName = 'Open Course Space';
@@ -811,12 +884,22 @@ class CourseHubBuilder
             $destinationName = 'any Grav site';
         }
         $lines[] = '  Destination:     ' . $destinationName;
-        $lines[] = '  Format:          ' . ($this->portableMarkdown
-            ? 'Standard Markdown (no Helios shortcodes)'
-            : 'Course hub (shortcodes + full frontmatter)');
+        if ($this->portableMarkdown) {
+            $lines[] = '  Format:          Standard Markdown (no Helios shortcodes)';
+        } else {
+            $lines[] = '  Format:          Course hub (shortcodes + full frontmatter)';
+        }
         $lines[] = '  Attached files:  ' . ($this->skipFiles ? 'skipped' : 'included in ZIP under files/');
-        $lines[] = '  Image download:  ' . ($this->skipImageDownload ? 'skipped – images kept as remote URLs' : 'downloaded and bundled in ZIP');
-        $lines[] = '  Numbered titles: ' . ($this->stripTitleNumbering ? 'cleaned up (leading numbering stripped)' : 'left as-is');
+        if ($this->skipImageDownload) {
+            $lines[] = '  Image download:  skipped – images kept as remote URLs';
+        } else {
+            $lines[] = '  Image download:  downloaded and bundled in ZIP';
+        }
+        if ($this->stripTitleNumbering) {
+            $lines[] = '  Numbered titles: cleaned up (leading numbering stripped)';
+        } else {
+            $lines[] = '  Numbered titles: left as-is';
+        }
         $lines[] = '  Essentials page: ' . ($this->includeEssentials ? 'included' : 'not included');
         $lines[] = '  Resources page:  ' . ($this->includeResources ? 'included' : 'not included');
         $syllabus = $this->includeSyllabus ? 'included' : 'not included';
@@ -828,14 +911,14 @@ class CourseHubBuilder
         $lines[] = '';
 
         if (!empty($this->warnings)) {
-            $addHeader('Warnings');
+            $this->addNotesHeader($lines, 'Warnings');
             foreach ($this->warnings as $w) {
                 $lines[] = '  [warn] ' . $w;
             }
             $lines[] = '';
         }
 
-        $addHeader('Known Limitations');
+        $this->addNotesHeader($lines, 'Known Limitations');
         $lines[] = '  - Quizzes and discussions are not supported and have been dropped.';
         $lines[] = '  - Internal Canvas page links are rewritten to the converted page when the target is included in this course; otherwise the link points to "#" as a placeholder.';
         $lines[] = '  - LTI tool links appear as plain links to the original tool; authentication context is not preserved.';
@@ -855,7 +938,7 @@ class CourseHubBuilder
     {
         $md = $this->converter->convert($html);
         foreach ($this->converter->pendingImages as $img) {
-            $this->pendingImages[] = ['pageFolder' => $pageFolder] + $img;
+            $this->pendingImages[] = array_merge(['pageFolder' => $pageFolder], $img);
         }
         foreach ($this->converter->pendingFiles as $file) {
             $this->attachmentFiles[$pageFolder . '/' . $file['filename']] = $file['localPath'];
@@ -958,10 +1041,10 @@ class CourseHubBuilder
     {
         foreach ($this->files as $path => $content) {
             if (!str_ends_with($path, '.md') || strpos($content, '%%WIKIREF:') === false) continue;
-            // First pass: resolve known slugs to their route
+            // First pass: resolve known slugs to their route, e.g. "%%WIKIREF:week-1-intro%%"
             $resolved = preg_replace_callback(
                 '/%%WIKIREF:([^%]+)%%/',
-                fn($m) => $this->slugToRoute[$m[1]] ?? '%%DEAD%%',
+                [$this, 'routeForWikiRef'],
                 $content
             );
             // Second pass: strip dead-link markdown — [text](%%DEAD%%) → text.
@@ -973,6 +1056,15 @@ class CourseHubBuilder
             $resolved = str_replace('%%DEAD%%', '#', $resolved);
             $this->files[$path] = $resolved;
         }
+    }
+
+    // preg_replace_callback() helper for resolveWikiRefLinks()
+    private function routeForWikiRef(array $m): string
+    {
+        if (isset($this->slugToRoute[$m[1]])) {
+            return $this->slugToRoute[$m[1]];
+        }
+        return '%%DEAD%%';
     }
 
     private function downloadPendingImages(): void
@@ -1050,7 +1142,10 @@ class CourseHubBuilder
         }
         $extensions = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif', 'image/webp' => 'webp'];
         $info = getimagesizefromstring($data);
-        $extension = $extensions[$info['mime'] ?? ''] ?? 'jpg';
+        $extension = 'jpg';
+        if (isset($info['mime']) && isset($extensions[$info['mime']])) {
+            $extension = $extensions[$info['mime']];
+        }
         $name = pathinfo(parse_url($url, PHP_URL_PATH) ?: '', PATHINFO_FILENAME);
         $name = preg_replace('/[^A-Za-z0-9_-]+/', '-', $name) ?: 'course-image';
         $path = $this->parser->dir . '/' . $name . '.' . $extension;
@@ -1146,7 +1241,7 @@ class CourseHubBuilder
     // ZipBuilder::downloadFile() in the Pressbooks converter.
     private function isSafeImageUrl(string $url): bool
     {
-        $scheme = strtolower(parse_url($url, PHP_URL_SCHEME) ?? '');
+        $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
         if (!in_array($scheme, ['http', 'https'], true)) {
             return false;
         }
@@ -1160,9 +1255,10 @@ class CourseHubBuilder
 
     private function getWikiHtml(array $item): string
     {
-        $slug = $item['slug'] ?? null;
-        if (!$slug) return '';
-        return $this->parser->wikiPages[$slug] ?? '';
+        if (empty($item['slug'])) return '';
+        $slug = $item['slug'];
+        if (!isset($this->parser->wikiPages[$slug])) return '';
+        return $this->parser->wikiPages[$slug];
     }
 
     private function isBeltEarned(array $mod): bool
@@ -1170,16 +1266,26 @@ class CourseHubBuilder
         $title = strtolower($mod['title']);
         // Single-item modules that are just "X Earned" or "X Badge" checkpoints
         $supported = ['WikiPage', 'ExternalUrl', 'Attachment'];
-        $contentItems = array_filter($mod['items'], fn($i) => in_array($i['type'], $supported, true));
-        return count($contentItems) <= 1
+        $contentCount = 0;
+        foreach ($mod['items'] as $i) {
+            if (in_array($i['type'], $supported, true)) {
+                $contentCount++;
+            }
+        }
+        return $contentCount <= 1
             && (strpos($title, 'earned') !== false || strpos($title, 'badge') !== false);
     }
 
     private function ltiWarning(array $items): string
     {
-        $ltiItems = array_filter($items, fn($i) => $i['type'] === 'ContextExternalTool');
-        if (empty($ltiItems)) return '';
-        $titles = implode(', ', array_map(fn($i) => '"' . $i['title'] . '"', $ltiItems));
+        $quotedTitles = [];
+        foreach ($items as $i) {
+            if ($i['type'] === 'ContextExternalTool') {
+                $quotedTitles[] = '"' . $i['title'] . '"';
+            }
+        }
+        if (empty($quotedTitles)) return '';
+        $titles = implode(', ', $quotedTitles);
         return "\n\n> [!WARNING]\n> The following LTI tool item(s) could not be converted and must be accessed in the original course: " . $titles . "\n";
     }
 
@@ -1188,7 +1294,10 @@ class CourseHubBuilder
         $droppable = ['Quizzes::Quiz', 'DiscussionTopic', 'Assignment', 'ContextExternalTool'];
         foreach ($mod['items'] as $item) {
             if (in_array($item['type'], $droppable, true)) {
-                $this->droppedByType[$item['type']] = ($this->droppedByType[$item['type']] ?? 0) + 1;
+                if (!isset($this->droppedByType[$item['type']])) {
+                    $this->droppedByType[$item['type']] = 0;
+                }
+                $this->droppedByType[$item['type']]++;
                 $this->droppedCount++;
             }
         }
@@ -1199,9 +1308,10 @@ class CourseHubBuilder
     {
         if (preg_match('/youtube\.com\/watch\?.*v=([a-zA-Z0-9_-]+)/', $url, $m)
             || preg_match('/youtu\.be\/([a-zA-Z0-9_-]+)/', $url, $m)) {
-            return $this->portableMarkdown
-                ? $this->converter->youtubeIframe($m[1], $title) . "\n"
-                : '[youtube]https://www.youtube.com/watch?v=' . $m[1] . "[/youtube]\n";
+            if ($this->portableMarkdown) {
+                return $this->converter->youtubeIframe($m[1], $title) . "\n";
+            }
+            return '[youtube]https://www.youtube.com/watch?v=' . $m[1] . "[/youtube]\n";
         }
         if (str_contains($url, 'vimeo.com')) {
             $label = $title ?: 'Watch video on Vimeo';

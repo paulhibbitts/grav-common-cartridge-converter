@@ -32,9 +32,16 @@ if (empty($_FILES) && isset($_SERVER['CONTENT_LENGTH']) && (int)$_SERVER['CONTEN
     showError('The web server rejected the upload – the file likely exceeds the web server post_max_size limit (' . $serverMax . '). Contact your host to increase it.');
 }
 
-$fileError = $_FILES['imscc']['error'] ?? UPLOAD_ERR_NO_FILE;
+$fileError = UPLOAD_ERR_NO_FILE;
+if (isset($_FILES['imscc']['error'])) {
+    $fileError = $_FILES['imscc']['error'];
+}
 if ($fileError !== UPLOAD_ERR_OK) {
-    showError($uploadErrors[$fileError] ?? 'Upload error (code ' . $fileError . ').');
+    $message = 'Upload error (code ' . $fileError . ').';
+    if (isset($uploadErrors[$fileError])) {
+        $message = $uploadErrors[$fileError];
+    }
+    showError($message);
 }
 
 $maxBytes = 500 * 1024 * 1024;
@@ -68,7 +75,7 @@ if (isset($_POST['destination']) && in_array($_POST['destination'], $openCourseS
     $destination = 'open-course-space';
 }
 // Docsify-This or a Starter Kit: converted as for Open Course Space, which the bridge then moves to Docsify
-$toDocsify = ($_POST['destination'] ?? '') === 'docsify';
+$toDocsify = isset($_POST['destination']) && $_POST['destination'] === 'docsify';
 if ($toDocsify) {
     $destination = 'open-course-space';
 }
@@ -115,7 +122,10 @@ if (!$parser->isValid()) {
 }
 
 // Allow course slug override
-$slugOverride = trim($_POST['course_slug'] ?? '');
+$slugOverride = '';
+if (isset($_POST['course_slug'])) {
+    $slugOverride = trim($_POST['course_slug']);
+}
 if ($slugOverride) {
     $parser->courseSlug = preg_replace('/[^a-z0-9-]/', '-', strtolower($slugOverride));
 }
@@ -135,7 +145,10 @@ if ($toDocsify) {
     $filename = 'docsify-' . $parser->courseSlug . '.zip';
 }
 
-$downloadToken = preg_replace('/[^a-z0-9]/', '', $_POST['download_token'] ?? '');
+$downloadToken = '';
+if (isset($_POST['download_token'])) {
+    $downloadToken = preg_replace('/[^a-z0-9]/', '', $_POST['download_token']);
+}
 if ($downloadToken) {
     setcookie('download_ready_' . $downloadToken, '1', time() + 60, '/', '', false, false);
 }
@@ -217,7 +230,11 @@ function cleanup(string $dir): void
         RecursiveIteratorIterator::CHILD_FIRST
     );
     foreach ($files as $f) {
-        $f->isDir() ? rmdir($f->getRealPath()) : unlink($f->getRealPath());
+        if ($f->isDir()) {
+            rmdir($f->getRealPath());
+        } else {
+            unlink($f->getRealPath());
+        }
     }
     rmdir($dir);
 }

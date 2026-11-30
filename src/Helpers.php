@@ -72,7 +72,10 @@ class Helpers
             $title,
             1
         );
-        $stripped = trim($stripped ?? $title);
+        if ($stripped === null) {
+            $stripped = $title; // preg_replace() returns null on error
+        }
+        $stripped = trim($stripped);
         return $stripped !== '' ? $stripped : $title;
     }
 }

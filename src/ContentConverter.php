@@ -43,20 +43,26 @@ class ContentConverter
         // Remove screenreader-only spans — Canvas uses these for "Links to an external site."
         // icon text inside <a> tags; they produce spurious text in link anchors when converted.
         foreach ($xpath->query('//*[contains(@class,"screenreader-only")]') as $el) {
-            $el->parentNode?->removeChild($el);
+            if ($el->parentNode !== null) {
+                $el->parentNode->removeChild($el);
+            }
         }
 
         // Remove Canvas media thumbnail links — <a class="youtubed"><img class="media_comment_thumbnail">
         // These are play-overlay icons injected next to YouTube links by the Canvas RCE; they are
         // institution-specific remote images (not course assets) and duplicate the adjacent text link.
         foreach (iterator_to_array($xpath->query('//a[contains(@class,"youtubed") and not(contains(@class,"external"))]')) as $el) {
-            $el->parentNode?->removeChild($el);
+            if ($el->parentNode !== null) {
+                $el->parentNode->removeChild($el);
+            }
         }
 
         // Remove Canvas UI chrome: aria-hidden elements (e.g. file preview icon <a> tags)
         // carry no course content and produce broken image/link output when converted.
         foreach ($xpath->query('//*[@aria-hidden="true"]') as $el) {
-            $el->parentNode?->removeChild($el);
+            if ($el->parentNode !== null) {
+                $el->parentNode->removeChild($el);
+            }
         }
 
         // Remove inline styles
@@ -65,7 +71,11 @@ class ContentConverter
         // Extract shortcodes for iframes before converting to markdown
         $iframeShortcodes = $this->extractIframeShortcodes($dom);
 
-        $markdown = $this->nodeToMarkdown($dom->documentElement ?? $dom, 0);
+        $rootNode = $dom;
+        if ($dom->documentElement !== null) {
+            $rootNode = $dom->documentElement;
+        }
+        $markdown = $this->nodeToMarkdown($rootNode, 0);
 
         // Re-insert iframe shortcodes at their placeholder positions
         foreach ($iframeShortcodes as $placeholder => $shortcode) {
@@ -154,9 +164,10 @@ class ContentConverter
         // (no Helios plugin needed to render it).
         if (preg_match('/youtube\.com\/embed\/([a-zA-Z0-9_-]+)/', $src, $m)
             || preg_match('/youtu\.be\/([a-zA-Z0-9_-]+)/', $src, $m)) {
-            return $this->portableMarkdown
-                ? $this->youtubeIframe($m[1], $title)
-                : '[youtube]https://www.youtube.com/watch?v=' . $m[1] . '[/youtube]';
+            if ($this->portableMarkdown) {
+                return $this->youtubeIframe($m[1], $title);
+            }
+            return '[youtube]https://www.youtube.com/watch?v=' . $m[1] . '[/youtube]';
         }
 
         // Vimeo — link out since no supported embed shortcode
@@ -309,7 +320,11 @@ class ContentConverter
 
             case 'blockquote':
                 $lines = explode("\n", trim($children));
-                return "\n\n" . implode("\n", array_map(fn($l) => '> ' . $l, $lines)) . "\n\n";
+                $quotedLines = [];
+                foreach ($lines as $line) {
+                    $quotedLines[] = '> ' . $line;
+                }
+                return "\n\n" . implode("\n", $quotedLines) . "\n\n";
 
             case 'a':
                 $href = $node->getAttribute('href');
@@ -335,7 +350,10 @@ class ContentConverter
                 // Preserve any trailing whitespace from the original link text so that adjacent
                 // text nodes don't run together (e.g. "[word.](url)Next" → "[word.](url) Next").
                 $trailWs = substr($rawText, strlen(rtrim($rawText)));
-                return $resolved !== null ? '[' . $text . '](' . $resolved . ')' . $trailWs : $rawText;
+                if ($resolved !== null) {
+                    return '[' . $text . '](' . $resolved . ')' . $trailWs;
+                }
+                return $rawText;
 
             case 'li':
                 return trim($children);
@@ -420,7 +438,10 @@ class ContentConverter
                     if ($content !== '') $blocks[] = $content;
                 }
             }
-            return $blocks ? "\n\n" . implode("\n\n", $blocks) . "\n\n" : '';
+            if (!$blocks) {
+                return '';
+            }
+            return "\n\n" . implode("\n\n", $blocks) . "\n\n";
         }
 
         // Data table (has <th>): if cells contain block-level content (lists, paragraphs)
@@ -453,7 +474,10 @@ class ContentConverter
                 }
                 if ($parts) $sections[] = implode("\n\n", $parts);
             }
-            return $sections ? "\n\n" . implode("\n\n---\n\n", $sections) . "\n\n" : '';
+            if (!$sections) {
+                return '';
+            }
+            return "\n\n" . implode("\n\n---\n\n", $sections) . "\n\n";
         }
 
         // Simple data table — convert to Markdown table
@@ -565,7 +589,10 @@ class ContentConverter
         // syntax early, at the first `)` rather than the real end of the filename.
         $base  = preg_replace('/[\s()\[\]]+/', '-', $base);
         $base  = trim($base, '-');
-        $count = ($this->imageFilenames[$base] ?? 0) + 1;
+        $count = 1;
+        if (isset($this->imageFilenames[$base])) {
+            $count = $this->imageFilenames[$base] + 1;
+        }
         $this->imageFilenames[$base] = $count;
         if ($count === 1) return $base;
         $ext  = pathinfo($base, PATHINFO_EXTENSION);
@@ -706,7 +733,13 @@ class ContentConverter
 
                 if (!empty($listLines)) {
                     if ($this->portableMarkdown) {
-                        [$alertType, $label] = self::$portableCalloutMap[$matched] ?? ['NOTE', ucfirst(str_replace('-', ' ', $matched))];
+                        if (isset(self::$portableCalloutMap[$matched])) {
+                            $alertType = self::$portableCalloutMap[$matched][0];
+                            $label     = self::$portableCalloutMap[$matched][1];
+                        } else {
+                            $alertType = 'NOTE';
+                            $label     = ucfirst(str_replace('-', ' ', $matched));
+                        }
                         $out[] = '> [!' . $alertType . ']';
                         $out[] = '> **' . $label . '**';
                         foreach ($introLines as $il) { $out[] = $il === '' ? '>' : '> ' . $il; $out[] = '>'; }
@@ -782,6 +815,7 @@ class ContentConverter
     private function breakImageFromFollowingText(string $md): string
     {
         $placeholders = [];
+        // e.g. "**![alt](photo.png)**" – swapped for a placeholder until the end
         $md = preg_replace_callback(
             '/(\*{1,2})(\!\[[^\]]*\]\([^)]+\))\1/',
             function ($m) use (&$placeholders) {
@@ -795,6 +829,9 @@ class ContentConverter
         $md = preg_replace('/(\!\[[^\]]*\]\([^)]+\))(?=[^\s\n])/', "$1\n", $md);
         $md = preg_replace('/(\!\[[^\]]*\]\([^)]+\))\n(?!\n)([^\n])/', "$1\n\n$2", $md);
 
-        return $placeholders ? strtr($md, $placeholders) : $md;
+        if (!$placeholders) {
+            return $md;
+        }
+        return strtr($md, $placeholders);
     }
 }

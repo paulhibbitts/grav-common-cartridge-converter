@@ -21,7 +21,10 @@ if (empty($_FILES) && isset($_SERVER['CONTENT_LENGTH']) && (int)$_SERVER['CONTEN
     sendError(400, 'The web server rejected the upload – the file likely exceeds the web server post_max_size limit.');
 }
 
-$fileError = $_FILES['imscc']['error'] ?? UPLOAD_ERR_NO_FILE;
+$fileError = UPLOAD_ERR_NO_FILE;
+if (isset($_FILES['imscc']['error'])) {
+    $fileError = $_FILES['imscc']['error'];
+}
 if ($fileError !== UPLOAD_ERR_OK) {
     sendError(400, 'No file was uploaded.');
 }
@@ -82,7 +85,10 @@ try {
         throw new \Exception('No supported content found in this cartridge.');
     }
 
-    $slugOverride = trim($_POST['course_slug'] ?? '');
+    $slugOverride = '';
+    if (isset($_POST['course_slug'])) {
+        $slugOverride = trim($_POST['course_slug']);
+    }
     if ($slugOverride) {
         $parser->courseSlug = preg_replace('/[^a-z0-9-]/', '-', strtolower($slugOverride));
     }
@@ -106,7 +112,11 @@ if (!$pages) {
     sendError(404, 'No substantial content page was found to preview.');
 }
 
-echo json_encode(['pages' => array_map(fn($page) => formatPreviewPage($page, $imageData), $pages)]);
+$formattedPages = [];
+foreach ($pages as $key => $page) {
+    $formattedPages[$key] = formatPreviewPage($page, $imageData);
+}
+echo json_encode(['pages' => $formattedPages]);
 exit;
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
@@ -128,7 +138,11 @@ function cleanupDir(string $dir): void
         \RecursiveIteratorIterator::CHILD_FIRST
     );
     foreach ($files as $f) {
-        $f->isDir() ? rmdir($f->getRealPath()) : unlink($f->getRealPath());
+        if ($f->isDir()) {
+            rmdir($f->getRealPath());
+        } else {
+            unlink($f->getRealPath());
+        }
     }
     rmdir($dir);
 }
@@ -242,10 +256,14 @@ function pickBestCandidate(array $candidates, array $imageData): array
 function formatPreviewPage(array $page, array $imageData): array
 {
     preg_match("/title:\s*'(.+?)'/", $page['content'], $titleMatch);
+    $title = 'Untitled';
+    if (isset($titleMatch[1])) {
+        $title = $titleMatch[1];
+    }
     $markdown = cleanPageBody($page['content']);
     return [
         'path'     => $page['path'],
-        'title'    => $titleMatch[1] ?? 'Untitled',
+        'title'    => $title,
         'markdown' => $markdown,
         'images'   => embeddedImagesForPage($page['path'], $markdown, $imageData),
     ];
@@ -292,15 +310,23 @@ function embeddedImagesForPage(string $pagePath, string $markdown, array $imageD
 function imageMimeType(string $filename): string
 {
     $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
-    return match ($ext) {
-        'jpg', 'jpeg' => 'image/jpeg',
-        'png'         => 'image/png',
-        'gif'         => 'image/gif',
-        'webp'        => 'image/webp',
-        'svg'         => 'image/svg+xml',
-        'bmp'         => 'image/bmp',
-        default       => 'application/octet-stream',
-    };
+    switch ($ext) {
+        case 'jpg':
+        case 'jpeg':
+            return 'image/jpeg';
+        case 'png':
+            return 'image/png';
+        case 'gif':
+            return 'image/gif';
+        case 'webp':
+            return 'image/webp';
+        case 'svg':
+            return 'image/svg+xml';
+        case 'bmp':
+            return 'image/bmp';
+        default:
+            return 'application/octet-stream';
+    }
 }
 
 // Removes the leading "--- ... ---" YAML block every page starts with, plus the
@@ -314,11 +340,19 @@ function cleanPageBody(string $pageContent): string
     $body = stripFrontmatter($pageContent);
     return preg_replace_callback(
         '/^> \[!IMPORTANT\]\n(?:>[^\n]*\n)*\n*/m',
-        // Match on the notice's specific wording, not just its [!IMPORTANT] type, so real
-        // course content that happens to use the same callout is never hidden by mistake.
-        fn($m) => str_contains($m[0], 'automatically converted from a Common Cartridge') ? '' : $m[0],
+        'removeConversionNotice',
         $body
     );
+}
+
+// Match on the notice's specific wording, not just its [!IMPORTANT] type, so real
+// course content that happens to use the same callout is never hidden by mistake.
+function removeConversionNotice(array $m): string
+{
+    if (str_contains($m[0], 'automatically converted from a Common Cartridge')) {
+        return '';
+    }
+    return $m[0];
 }
 
 // Removes the leading "--- ... ---" YAML block every page starts with.
@@ -333,5 +367,8 @@ function stripFrontmatter(string $pageContent): string
 function moduleGroupFromPath(string $path): string
 {
     preg_match('#/\d+\.modules/([^/]+)/#', $path, $moduleMatch);
-    return $moduleMatch[1] ?? '_flat_landing';
+    if (isset($moduleMatch[1])) {
+        return $moduleMatch[1];
+    }
+    return '_flat_landing';
 }

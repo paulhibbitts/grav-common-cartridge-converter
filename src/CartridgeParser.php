@@ -85,16 +85,18 @@ class CartridgeParser
         if (file_exists($file)) {
             $xml = simplexml_load_file($file);
             if ($xml) {
-                $this->courseTitle = trim((string)($xml->title ?? ''));
-                $this->courseCode  = trim((string)($xml->course_code ?? ''));
-                $licenseRaw        = (string)($xml->license ?? '');
+                // A missing XML element casts to an empty string
+                $this->courseTitle = trim((string)$xml->title);
+                $this->courseCode  = trim((string)$xml->course_code);
+                $licenseRaw        = (string)$xml->license;
 
                 if (isset(self::$licenseMap[$licenseRaw])) {
-                    [$this->license, $this->licenseUrl] = self::$licenseMap[$licenseRaw];
+                    $this->license    = self::$licenseMap[$licenseRaw][0];
+                    $this->licenseUrl = self::$licenseMap[$licenseRaw][1];
                 }
 
-                $this->pendingImageRef = (string)($xml->image_identifier_ref ?? '');
-                $this->pendingImageUrl = (string)($xml->image_url ?? '');
+                $this->pendingImageRef = (string)$xml->image_identifier_ref;
+                $this->pendingImageUrl = (string)$xml->image_url;
             }
         } else {
             // Fallback: context.xml (used by some Canvas exports)
@@ -102,7 +104,7 @@ class CartridgeParser
             if (file_exists($ctx)) {
                 $xml = simplexml_load_file($ctx);
                 if ($xml) {
-                    $this->courseTitle = (string)($xml->course_name ?? '');
+                    $this->courseTitle = (string)$xml->course_name;
                 }
             }
         }
@@ -197,7 +199,10 @@ class CartridgeParser
             } elseif ($type === 'assignment_xmlv1p0') {
                 // Find the HTML file in the assignment subdirectory
                 $subDir    = $this->safePath(dirname($href));
-                $htmlFiles = $subDir !== null ? (glob($subDir . '/*.html') ?: []) : [];
+                $htmlFiles = [];
+                if ($subDir !== null) {
+                    $htmlFiles = glob($subDir . '/*.html') ?: [];
+                }
                 if (!empty($htmlFiles)) {
                     $slug = pathinfo($htmlFiles[0], PATHINFO_FILENAME);
                     $this->refToWikiSlug[$rid]       = $slug;
@@ -228,8 +233,14 @@ class CartridgeParser
 
         // Resolve course image now that resource maps are built
         if ($this->pendingImageRef) {
-            $resourceId = $this->itemToResource[$this->pendingImageRef] ?? $this->pendingImageRef;
-            $relPath = $this->refToAttachmentPath[$resourceId] ?? '';
+            $resourceId = $this->pendingImageRef;
+            if (isset($this->itemToResource[$this->pendingImageRef])) {
+                $resourceId = $this->itemToResource[$this->pendingImageRef];
+            }
+            $relPath = '';
+            if (isset($this->refToAttachmentPath[$resourceId])) {
+                $relPath = $this->refToAttachmentPath[$resourceId];
+            }
             if ($relPath) {
                 $fullPath = $this->safePath($relPath);
                 if ($fullPath !== null) {
@@ -328,17 +339,28 @@ class CartridgeParser
                 $filePath = null;
 
                 if ($type === 'WikiPage' || $type === 'Assignment') {
-                    $slug = $this->refToWikiSlug[$iRef] ?? null;
+                    if (isset($this->refToWikiSlug[$iRef])) {
+                        $slug = $this->refToWikiSlug[$iRef];
+                    }
                     if ($slug !== null) $type = 'WikiPage'; // normalize when HTML is found
                 } elseif ($type === 'ExternalUrl') {
                     // module_meta identifierref may be a manifest item-id, not resource-id
-                    $resourceId = $this->itemToResource[$iRef] ?? $iRef;
-                    $url = $this->refToExternalUrl[$resourceId] ?? null;
-                } elseif ($type === 'Attachment') {
-                    $relPath = $this->refToAttachmentPath[$iRef] ?? null;
-                    if ($relPath) {
-                        $filePath = $this->safePath($relPath);
+                    $resourceId = $iRef;
+                    if (isset($this->itemToResource[$iRef])) {
+                        $resourceId = $this->itemToResource[$iRef];
                     }
+                    if (isset($this->refToExternalUrl[$resourceId])) {
+                        $url = $this->refToExternalUrl[$resourceId];
+                    }
+                } elseif ($type === 'Attachment') {
+                    if (!empty($this->refToAttachmentPath[$iRef])) {
+                        $filePath = $this->safePath($this->refToAttachmentPath[$iRef]);
+                    }
+                }
+
+                $group = null;
+                if ($currentGroup !== null && $indent > $currentGroupIndent) {
+                    $group = $currentGroup;
                 }
 
                 $items[] = [
@@ -347,7 +369,7 @@ class CartridgeParser
                     'slug'          => $slug,
                     'url'           => $url,
                     'filePath'      => $filePath,
-                    'group'         => ($currentGroup !== null && $indent > $currentGroupIndent) ? $currentGroup : null,
+                    'group'         => $group,
                     'identifierref' => $iRef,
                     'indent'        => $indent,
                 ];
@@ -431,7 +453,11 @@ class CartridgeParser
             $iTitle = $this->firstChildText($item, 'title');
 
             if ($iRef !== '') {
-                [$type, $slug, $url, $filePath] = $this->resolveManifestResource($iRef);
+                $resource = $this->resolveManifestResource($iRef);
+                $type     = $resource[0];
+                $slug     = $resource[1];
+                $url      = $resource[2];
+                $filePath = $resource[3];
                 if ($type !== null) {
                     $items[] = [
                         'type'          => $type,
@@ -513,7 +539,10 @@ class CartridgeParser
         foreach (glob($wikiDir . '/*.html') ?: [] as $file) {
             $slug = pathinfo($file, PATHINFO_FILENAME);
             if (isset($linkedSlugs[$slug])) continue;
-            $html = $this->wikiPages[$slug] ?? '';
+            $html = '';
+            if (isset($this->wikiPages[$slug])) {
+                $html = $this->wikiPages[$slug];
+            }
             // Canvas marks each page's state in a meta tag: "active" is published,
             // "unpublished" is a draft
             $published = true;
