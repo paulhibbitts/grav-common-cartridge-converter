@@ -71,10 +71,10 @@
   .pv-panel.open { display: block; }
   @media (prefers-color-scheme: dark) { .pv-panel { border-color: #44403c; } }
   .pv-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; flex-wrap: wrap; padding: 0.75rem 1rem; }
-  .pv-panel-head .pv-label { font-size: 0.85rem; font-weight: 600; }
-  .pv-panel-head .pv-note { font-size: 0.7rem; color: #78716c; }
+  .pv-panel-head .pv-label { font-size: 15px; font-weight: 600; }
+  .pv-panel-head .pv-note { font-size: 13px; color: #78716c; }
   .pv-tabs { display: flex; gap: 0.35rem; flex-wrap: wrap; padding: 0 1rem 0.75rem; }
-  .pv-tab { font-size: 0.74rem; padding: 4px 10px; border-radius: 99px; border: 1px solid #d6d3d1; background: transparent; color: #57534e; cursor: pointer; }
+  .pv-tab { font-size: 14px; padding: 4px 10px; border-radius: 99px; border: 1px solid #d6d3d1; background: transparent; color: #57534e; cursor: pointer; }
   .pv-tab.active { background: #f0fdfa; border-color: #99f6e4; color: #0f766e; font-weight: 600; }
   @media (prefers-color-scheme: dark) {
     .pv-tab { border-color: #57534e; color: #a8a29e; }
@@ -92,28 +92,28 @@
     padding: 0.5rem 0.8rem; background: #F5F3EC; border: 1px solid #D9D4C5; border-radius: 8px; margin-bottom: 1rem;
   }
   @media (prefers-color-scheme: dark) { .pv-chrome-bar { background: #232019; border-color: #3A362C; } }
-  .pv-breadcrumb { font-size: 0.68rem; color: #8B856E; word-break: break-all; }
+  .pv-breadcrumb { font-size: 13px; color: #8B856E; word-break: break-all; }
   .pv-view-toggle { display: flex; gap: 0.35rem; }
 
   .pv-raw {
     margin: 0; padding: 0.9rem 1rem; white-space: pre-wrap; overflow-wrap: break-word; word-break: break-word;
     font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-    font-size: 0.78rem; line-height: 1.55; color: #221F19;
+    font-size: 0.875rem; line-height: 1.55; color: #221F19;
     background: #F5F3EC; border: 1px solid #D9D4C5; border-radius: 8px;
   }
   @media (prefers-color-scheme: dark) { .pv-raw { color: #EDE9DD; background: #232019; border-color: #3A362C; } }
   .pv-body { color: #221F19; }
   @media (prefers-color-scheme: dark) { .pv-body { color: #EDE9DD; } }
-  .pv-body p { line-height: 1.65; font-size: 0.92rem; margin: 0 0 0.95rem; max-width: 62ch; }
-  .pv-body h1 { font-size: 1.25rem; margin: 0 0 1rem; font-weight: 600; line-height: 1.28; }
-  .pv-body h2 { font-size: 1.05rem; margin: 1.6rem 0 0.7rem; font-weight: 600; }
-  .pv-body ol, .pv-body ul { padding-left: 1.2rem; font-size: 0.88rem; }
+  .pv-body p { line-height: 1.65; font-size: 1rem; margin: 0 0 0.95rem; max-width: 62ch; }
+  .pv-body h1 { font-size: 1.4rem; margin: 0 0 1rem; font-weight: 600; line-height: 1.28; }
+  .pv-body h2 { font-size: 1.15rem; margin: 1.6rem 0 0.7rem; font-weight: 600; }
+  .pv-body ol, .pv-body ul { padding-left: 1.2rem; font-size: 1rem; }
   .pv-body li { margin-bottom: 0.3rem; }
 
   /* Callout treatment for Course Hub's ">​ [!TYPE]" alert blockquotes */
-  .pv-callout { border-left: 3px solid; border-radius: 6px; padding: 0.7rem 1rem; margin: 1rem 0 1.3rem; font-size: 0.88rem; }
+  .pv-callout { border-left: 3px solid; border-radius: 6px; padding: 0.7rem 1rem; margin: 1rem 0 1.3rem; font-size: 0.95rem; }
   .pv-callout p { margin: 0; max-width: none; }
-  .pv-callout .pv-lbl { font-weight: 600; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; display: block; margin-bottom: 0.3rem; }
+  .pv-callout .pv-lbl { font-weight: 600; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; display: block; margin-bottom: 0.3rem; }
   .pv-callout.tip       { background: #f0fdfa; border-color: #0f766e; }
   .pv-callout.tip .pv-lbl       { color: #0f766e; }
   .pv-callout.note      { background: #eff6ff; border-color: #1e40af; }
@@ -133,7 +133,7 @@
     .pv-callout.important .pv-lbl { color: #fca5a5; }
   }
 
-  .pv-error { padding: 1rem; font-size: 0.85rem; color: #991b1b; }
+  .pv-error { padding: 1rem; font-size: 15px; color: #991b1b; }
   @media (prefers-color-scheme: dark) { .pv-error { color: #fca5a5; } }
 
   .pv-img-blocked {
@@ -141,7 +141,7 @@
     border-radius: 6px; border: 1px dashed #D9D4C5; background: #F5F3EC;
     padding: 0.4rem 0.7rem; margin: 0.2rem 0;
     font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-    font-size: 0.72rem; color: #8B856E;
+    font-size: 0.8rem; color: #8B856E;
   }
   @media (prefers-color-scheme: dark) { .pv-img-blocked { background: #232019; border-color: #3A362C; } }
 
@@ -150,7 +150,7 @@
   .tech-summary-body p  { margin-bottom: 0.75rem; }
   .tech-summary-body ol { padding-left: 1.25rem; margin-bottom: 0.75rem; }
   .tech-summary-body li { margin-bottom: 0.25rem; }
-  .tech-summary-body code { font-size: 12px; background: #fafaf9; border: 1px solid #d6d3d1; border-radius: 3px; padding: 1px 4px; }
+  .tech-summary-body code { font-size: 14px; background: #fafaf9; border: 1px solid #d6d3d1; border-radius: 3px; padding: 1px 4px; }
   @media (prefers-color-scheme: dark) {
     .tech-summary-body code { background: #1e2023; border-color: #57534e; }
   }
@@ -166,14 +166,14 @@
     <div class="max-w-[68ch] mx-auto">
       <nav class="mb-3 flex items-center flex-wrap gap-2" aria-label="Breadcrumb">
         <a href="https://hibbittsdesign.org/" class="wordmark"><img src="assets/hd-logo.png" width="83" height="178" alt=""><span>HibbittsDesign<wbr>.org</span></a>
-        <span aria-hidden="true" class="text-[14px] text-stone-400 dark:text-stone-600">/</span>
-        <a href="https://converters.hibbittsdesign.org/" class="text-[14px] text-stone-500 dark:text-stone-400 hover:text-stone-700 dark:hover:text-stone-300">Converters</a>
+        <span aria-hidden="true" class="text-[15px] text-stone-400 dark:text-stone-600">/</span>
+        <a href="https://converters.hibbittsdesign.org/" class="text-[15px] text-stone-500 dark:text-stone-400 hover:text-stone-700 dark:hover:text-stone-300">Converters</a>
       </nav>
       <div class="flex items-start gap-3.5">
         <div class="w-11 h-11 rounded-[10px] flex items-center justify-center shrink-0 bg-[#ede9f4] dark:bg-[#2a2340] text-teal-700 dark:text-teal-400" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v16H4z"/><path d="M14 4h6v8h-6z"/><path d="M14 15h6v5h-6z"/></svg></div>
         <div>
           <h1 class="text-2xl font-bold tracking-tight">Grav Common Cartridge Converter <span class="inline-block text-[11px] leading-[1.3] font-semibold px-[7px] py-[3px] rounded-full bg-teal-100 dark:bg-[#2a2340] text-teal-700 dark:text-teal-400 align-middle ml-1 tracking-[0.02em]">v0.9.0 Beta</span></h1>
-          <div class="text-[14px] text-stone-500 dark:text-stone-400 mt-0.5">Convert a Common Cartridge (.imscc) export to Markdown pages for Grav Open Course Space or Grav Helios Course Hub</div>
+          <div class="text-[16px] text-stone-500 dark:text-stone-400 mt-0.5">Convert a Common Cartridge (.imscc) export to Markdown pages for Grav Open Course Space or Grav Helios Course Hub</div>
         </div>
       </div>
     </div>
@@ -194,32 +194,32 @@
 
   </div>
 
-<div id="error-box" class="max-w-[68ch] mx-auto rounded-lg px-[14px] py-[10px] text-[15px] gap-2 items-start mb-4 bg-red-50 dark:bg-[#3b0a0a] border border-red-200 dark:border-red-900 text-red-800 dark:text-red-300" style="display:none" role="alert" aria-live="assertive">
+<div id="error-box" class="max-w-[68ch] mx-auto rounded-lg px-[14px] py-[10px] text-[16px] gap-2 items-start mb-4 bg-red-50 dark:bg-[#3b0a0a] border border-red-200 dark:border-red-900 text-red-800 dark:text-red-300" style="display:none" role="alert" aria-live="assertive">
     <span aria-hidden="true">⚠</span> <span id="error-text"></span>
   </div>
 
   <div class="max-w-[68ch] mx-auto bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-xl p-6 mb-4 shadow-[0_4px_16px_-4px_rgba(0,0,0,0.08)]">
-    <h2 class="text-[17px] font-semibold mb-1">Convert your course cartridge to Markdown</h2>
-    <p class="text-[15px] text-stone-500 dark:text-stone-400 mb-5">Export your course as a Common Cartridge file from your LMS (in Canvas: <strong>Settings → Export Course Content → Common Cartridge 1.1</strong>), then upload the <code>.imscc</code> file below.</p>
+    <h2 class="text-[19px] font-semibold mb-1">Convert your course cartridge to Markdown</h2>
+    <p class="text-[16px] text-stone-500 dark:text-stone-400 mb-5">Export your course as a Common Cartridge file from your LMS (in Canvas: <strong>Settings → Export Course Content → Common Cartridge 1.1</strong>), then upload the <code>.imscc</code> file below.</p>
 
     <form method="POST" action="convert.php" enctype="multipart/form-data" id="convert-form">
 
       <div class="drop-zone border-2 border-dashed border-stone-300 dark:border-stone-600 rounded-lg py-5 px-8 text-center cursor-pointer bg-stone-50 dark:bg-[#1e2023] transition-colors duration-150 hover:border-teal-400 dark:hover:border-teal-500 hover:bg-teal-50 dark:hover:bg-[#2a2340]" id="drop-zone" role="button" tabindex="0" aria-label="Upload file – click or press Enter to browse">
         <div class="text-[2rem] mb-2" aria-hidden="true">⬆</div>
         <p class="text-[16px] font-medium mb-1">Drop your .imscc or .zip file here</p>
-        <p class="text-[14px] text-stone-500 dark:text-stone-400">or click to browse – max 500 MB</p>
+        <p class="text-[16px] text-stone-500 dark:text-stone-400">or click to browse – max 500 MB</p>
         <input type="file" name="imscc" id="file-input" accept=".imscc,.zip" class="hidden">
       </div>
 
       <div class="file-selected hidden items-center gap-2.5 bg-teal-50 dark:bg-[#2a2340] border border-teal-200 dark:border-teal-700 rounded-lg px-[14px] py-[10px] mb-3 mt-3" id="file-selected" aria-live="polite">
         <span aria-hidden="true">📦</span>
-        <span class="text-[15px] font-medium text-teal-700 dark:text-teal-400 flex-1 min-w-0 overflow-hidden text-ellipsis whitespace-nowrap" id="file-name"></span>
-        <span class="text-[14px] text-stone-500 dark:text-stone-400 whitespace-nowrap" id="file-size"></span>
+        <span class="text-[16px] font-medium text-teal-700 dark:text-teal-400 flex-1 min-w-0 overflow-hidden text-ellipsis whitespace-nowrap" id="file-name"></span>
+        <span class="text-[15px] text-stone-500 dark:text-stone-400 whitespace-nowrap" id="file-size"></span>
         <button type="button" class="bg-transparent border-0 cursor-pointer text-stone-500 dark:text-stone-400 text-[17px] px-0.5 leading-none hover:text-stone-700 dark:hover:text-stone-300" id="clear-btn" title="Remove file" aria-label="Remove file">✕</button>
       </div>
 
       <fieldset class="mb-4 mt-3">
-        <legend class="text-[14px] font-medium text-stone-600 dark:text-stone-300 mb-1">Destination</legend>
+        <legend class="text-[16px] font-medium text-stone-600 dark:text-stone-300 mb-1">Destination</legend>
         <label class="flex items-center gap-[7px] text-[16px] cursor-pointer">
           <input type="radio" name="destination" value="open-course-space" checked>
           Grav Open Course Space
@@ -232,16 +232,16 @@
           <input type="radio" name="destination" value="docsify">
           Docsify-This or a Starter Kit's <code>docs/</code> folder
         </label>
-        <span class="block text-[13px] text-stone-500 dark:text-stone-400 pl-[21px]">Sets the course folder, header image and page addresses for that site.</span>
+        <span class="block text-[16px] text-stone-500 dark:text-stone-400 pl-[21px]">Sets the course folder, header image and page addresses for that site.</span>
       </fieldset>
 
       <div class="mb-4">
-        <label class="block text-[14px] font-medium text-stone-600 dark:text-stone-300 mb-1" for="course-slug">
+        <label class="block text-[16px] font-medium text-stone-600 dark:text-stone-300 mb-1" for="course-slug">
           Course folder name <span class="font-normal text-stone-500 dark:text-stone-400">(optional – made from the course title if left blank)</span>
         </label>
         <input type="text" name="course_slug" id="course-slug"
                placeholder="e.g. my-course-2026"
-               class="w-full px-3 py-2 text-[15px] border border-stone-300 dark:border-stone-600 rounded-lg bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:border-teal-500">
+               class="w-full px-3 py-2 text-[16px] border border-stone-300 dark:border-stone-600 rounded-lg bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:border-teal-500">
       </div>
 
       <div class="flex flex-col gap-[3px] mb-5">
@@ -249,44 +249,44 @@
           <input type="checkbox" name="strip_title_numbering" value="1" checked>
           Clean up numbered titles
         </label>
-        <span class="text-[13px] text-stone-500 dark:text-stone-400 pl-[21px]">Removes numbers like "Module 2 -" from titles, as Grav orders pages itself.</span>
+        <span class="text-[16px] text-stone-500 dark:text-stone-400 pl-[21px]">Removes numbers like "Module 2 -" from titles, as Grav orders pages itself.</span>
         <label class="flex items-center gap-[7px] text-[16px] cursor-pointer mt-2">
           <input type="checkbox" name="skip_files" value="1" checked>
           Skip attached files (PDFs, videos, etc.)
         </label>
-        <span class="text-[13px] text-stone-500 dark:text-stone-400 pl-[21px]">Leaves out PDFs, videos and other files for a smaller ZIP; <code>conversion-notes.txt</code> lists them.</span>
+        <span class="text-[16px] text-stone-500 dark:text-stone-400 pl-[21px]">Leaves out PDFs, videos and other files for a smaller ZIP; <code>conversion-notes.txt</code> lists them.</span>
         <label class="flex items-center gap-[7px] text-[16px] cursor-pointer mt-2">
           <input type="checkbox" name="skip_image_download" value="1">
           Skip image downloads
         </label>
-        <span class="text-[13px] text-stone-500 dark:text-stone-400 pl-[21px]">Keeps images at their original addresses instead of copying them into the ZIP – they still show on your site.</span>
+        <span class="text-[16px] text-stone-500 dark:text-stone-400 pl-[21px]">Keeps images at their original addresses instead of copying them into the ZIP – they still show on your site.</span>
         <div class="mt-3 border border-teal-200 dark:border-teal-900 rounded-md px-3 pt-2 pb-3 bg-teal-50/50 dark:bg-[#2a2340]/20">
-          <p class="text-[13px] font-medium text-stone-500 dark:text-stone-400 mb-2">Output Format
+          <p class="text-[16px] font-medium text-stone-500 dark:text-stone-400 mb-2">Output Format
           </p>
           <label class="flex items-center gap-[7px] text-[16px] cursor-pointer">
             <input type="checkbox" name="portable_markdown" value="1">
             Standard Markdown
           </label>
-          <span class="block text-[13px] text-stone-500 dark:text-stone-400 pl-[21px]">Plain Markdown with no Grav shortcodes, for most Markdown platforms. The course keeps its own folder.</span>
+          <span class="block text-[16px] text-stone-500 dark:text-stone-400 pl-[21px]">Plain Markdown with no Grav shortcodes, for most Markdown platforms. The course keeps its own folder.</span>
         </div>
         <div class="mt-3 border border-stone-200 dark:border-stone-700 rounded-md px-3 pt-2 pb-3">
-          <p class="text-[13px] font-medium text-stone-500 dark:text-stone-400 mb-2">Default pages</p>
+          <p class="text-[16px] font-medium text-stone-500 dark:text-stone-400 mb-2">Default pages</p>
           <div class="flex flex-col gap-[3px]">
             <label class="flex items-center gap-[7px] text-[16px] cursor-pointer">
               <input type="checkbox" name="include_essentials" value="1" checked>
               Include Essentials page
             </label>
-            <span class="text-[13px] text-stone-500 dark:text-stone-400 pl-[21px]">Adds an Essentials page with course title, code, license, and a placeholder for instructor info.</span>
+            <span class="text-[16px] text-stone-500 dark:text-stone-400 pl-[21px]">Adds an Essentials page with course title, code, license, and a placeholder for instructor info.</span>
             <label class="flex items-center gap-[7px] text-[16px] cursor-pointer mt-2">
               <input type="checkbox" name="include_resources" value="1" checked>
               Include Resources page
             </label>
-            <span class="text-[13px] text-stone-500 dark:text-stone-400 pl-[21px]">Adds a Resources placeholder page for links and reference materials.</span>
+            <span class="text-[16px] text-stone-500 dark:text-stone-400 pl-[21px]">Adds a Resources placeholder page for links and reference materials.</span>
             <label class="flex items-center gap-[7px] text-[16px] cursor-pointer mt-2">
               <input type="checkbox" name="include_syllabus" value="1" checked>
               Include Syllabus page
             </label>
-            <span class="text-[13px] text-stone-500 dark:text-stone-400 pl-[21px]">Adds a placeholder Syllabus page if the course has none.</span>
+            <span class="text-[16px] text-stone-500 dark:text-stone-400 pl-[21px]">Adds a placeholder Syllabus page if the course has none.</span>
           </div>
         </div>
       </div>
@@ -297,13 +297,13 @@
           <span id="convert-btn-text">Convert &amp; Download ZIP</span>
         </button>
 
-        <button type="button" id="preview-btn" class="inline-flex items-center gap-2 py-[10px] px-[14px] text-[14px] font-medium text-teal-700 dark:text-teal-400 bg-transparent border border-teal-200 dark:border-teal-800 rounded-lg cursor-pointer transition-colors duration-150 enabled:hover:bg-teal-50 dark:enabled:hover:bg-teal-950 disabled:opacity-40 disabled:cursor-default" disabled>
+        <button type="button" id="preview-btn" class="inline-flex items-center gap-2 py-[10px] px-[14px] text-[15px] font-medium text-teal-700 dark:text-teal-400 bg-transparent border border-teal-200 dark:border-teal-800 rounded-lg cursor-pointer transition-colors duration-150 enabled:hover:bg-teal-50 dark:enabled:hover:bg-teal-950 disabled:opacity-40 disabled:cursor-default" disabled>
           <svg id="preview-spinner" class="hidden animate-spin" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" stroke-opacity="0.3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
           <span id="preview-btn-text">Preview sample pages</span>
         </button>
       </div>
 
-      <p id="converting-note" class="text-[13px] text-stone-500 dark:text-stone-400 text-center mt-2" style="display:none">
+      <p id="converting-note" class="text-[16px] text-stone-500 dark:text-stone-400 text-center mt-2" style="display:none">
         Conversion in progress – large courses may take up to a minute. Please wait&hellip;
       </p>
 
@@ -330,8 +330,8 @@
     </div>
 
     <details class="mt-6 border-t border-stone-200 dark:border-stone-700 pt-4">
-      <summary class="text-[14px] text-stone-500 dark:text-stone-400 cursor-pointer select-none hover:text-stone-600 dark:hover:text-stone-300">What exactly does this do?</summary>
-      <div class="tech-summary-body mt-3 text-[14px] text-stone-500 dark:text-stone-400 leading-[1.7]">
+      <summary class="text-[16px] text-stone-500 dark:text-stone-400 cursor-pointer select-none hover:text-stone-600 dark:hover:text-stone-300">What exactly does this do?</summary>
+      <div class="tech-summary-body mt-3 text-[16px] text-stone-500 dark:text-stone-400 leading-[1.7]">
         <p>It's a self-contained PHP web app running on the server. You upload a Common Cartridge <code>.imscc</code> export, it parses the module structure and converts wiki page content to Markdown, then hands you back a ZIP ready to drop into Grav.</p>
         <p>Toggle <strong>Standard Markdown</strong> above and shortcodes/frontmatter switch to plain-Markdown equivalents – GFM alert blocks instead of callout shortcodes, a real <code>&lt;iframe&gt;</code> embed instead of <code>[youtube]</code>, no Grav-specific frontmatter – so the output works outside Grav too.</p>
         <p><strong>What's converted?</strong></p>
@@ -354,7 +354,7 @@
 
   <!-- After converting -->
   <div class="max-w-[68ch] mx-auto mt-6 mb-4">
-    <h2 class="text-[17px] font-semibold mb-3">After converting</h2>
+    <h2 class="text-[19px] font-semibold mb-3">After converting</h2>
     <ol class="flex flex-col gap-2.5 mb-4 list-none p-0">
       <li class="flex items-start gap-3 text-[16px] text-stone-500 dark:text-stone-400">
         <div class="shrink-0 w-[22px] h-[22px] bg-teal-100 dark:bg-[#2a2340] text-teal-700 dark:text-teal-400 rounded-full text-[13px] font-semibold flex items-center justify-center mt-px" aria-hidden="true">1</div>
@@ -369,14 +369,14 @@
     <p class="text-[16px] text-stone-500 dark:text-stone-400 leading-relaxed">Any page can also be embedded in your LMS, like <a href="https://demo.hibbittsdesign.org/variants/grav-helios-course-hub-common-cartridge-it2dda/modules/module-2-beyond-basic-2d-animation/a7-walk-cycle?embedded=true" target="_blank" rel="noopener noreferrer" class="tlink inline-flex items-center gap-1 underline underline-offset-2">this lesson page <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.5 3H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 3H13v3.5M13 3L8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>. New to these sites? See the <a href="https://github.com/hibbitts-design/grav-skeleton-open-course-space#readme" class="tlink underline underline-offset-2">Open Course Space ReadMe</a> and <a href="https://demo.hibbittsdesign.org/grav-helios-course-hub/readme" class="tlink underline underline-offset-2">Helios Course Hub ReadMe</a>.</p>
   </div>
 
-  <div class="text-[14px] text-stone-500 dark:text-stone-400 text-center mt-4 max-w-[60ch] mx-auto">
+  <div class="text-[16px] text-stone-500 dark:text-stone-400 text-center mt-4 max-w-[60ch] mx-auto">
     Starting from scratch? Try the <a href="https://docsify-site-creator.hibbittsdesign.org/" class="underline underline-offset-2">Docsify Site Creator</a>.
   </div>
-  <div class="text-[14px] text-stone-500 dark:text-stone-400 text-center mt-4 mb-4 max-w-[60ch] mx-auto">
+  <div class="text-[16px] text-stone-500 dark:text-stone-400 text-center mt-4 mb-4 max-w-[60ch] mx-auto">
     Uploaded files are processed in a temporary directory and deleted immediately after conversion. Nothing is permanently stored on the server.
   </div>
 
-  <div class="text-[14px] text-stone-500 dark:text-stone-400 text-center mt-4 max-w-[60ch] mx-auto">
+  <div class="text-[16px] text-stone-500 dark:text-stone-400 text-center mt-4 max-w-[60ch] mx-auto">
     Built by Paul Hibbitts and Claude Code ·
     Works with <a href="https://github.com/hibbitts-design/grav-skeleton-open-course-space" class="text-stone-500 dark:text-stone-400 underline underline-offset-2">Grav Open Course Space</a> (free), or <a href="https://getgrav.org/downloads/skeletons#helios-course-hub" class="text-stone-500 dark:text-stone-400 underline underline-offset-2">Grav Helios Course Hub</a> (with the <a href="https://getgrav.org/premium/helios" class="text-stone-500 dark:text-stone-400 underline underline-offset-2">Grav Premium Helios Theme</a>) ·
     <a href="https://github.com/paulhibbitts/grav-common-cartridge-converter" class="text-stone-500 dark:text-stone-400 underline underline-offset-2">Converter on GitHub</a> – free and open source (MIT) ·
