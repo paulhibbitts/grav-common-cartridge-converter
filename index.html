@@ -176,6 +176,18 @@
   a.underline:hover { text-decoration-color: currentColor; }
   /* the download icon steps aside while the button's spinner shows */
   button:has(.animate-spin:not(.hidden)) .download-icon { display: none; }
+  /* the family bar at the top of the header, the same on all the Docsify and Grav Site Tools */
+  .family-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; flex-wrap: wrap; }
+  .family-link { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: #1d1e1c; text-decoration: none; }
+  .family-link svg { color: #5c5e5a; }
+  .family-link:hover, .family-link:focus-visible { color: #3d6f9e; }
+  .family-by { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #73756f; text-decoration: none; }
+  .family-by img { height: 16px; width: auto; }
+  .family-by span { font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.02em; }
+  .family-by:hover, .family-by:focus-visible { color: #3d6f9e; }
+  @media (prefers-color-scheme: dark) { .family-link { color: #eeefec; } .family-link svg { color: #b3b5b0; } .family-by { color: #a8a6a1; }
+    .family-link:hover, .family-link:focus-visible, .family-by:hover, .family-by:focus-visible { color: #7fabd6; } }
+  @media (max-width: 640px) { .family-by { display: none; } }   /* on phones, the footer says who made it */
 </style>
 </head>
 <body class="font-sans bg-stone-100 dark:bg-stone-900 text-stone-900 dark:text-stone-200 min-h-screen flex flex-col items-center">
@@ -183,11 +195,11 @@
 <header class="md:sticky md:top-0 z-20 w-full flex justify-center bg-stone-100/75 dark:bg-stone-900/75 backdrop-blur border-b border-stone-200 dark:border-stone-700">
   <div class="w-full max-w-[896px] px-4 pt-[22px] pb-4">
     <div class="max-w-[68ch] mx-auto">
-      <nav class="mb-3 flex items-center flex-wrap gap-2" aria-label="Breadcrumb">
-        <a href="https://hibbittsdesign.org/" class="wordmark"><img src="assets/hd-logo.png" width="83" height="178" alt=""><span>HibbittsDesign<wbr>.org</span></a>
-        <span aria-hidden="true" class="text-[15px] text-stone-400 dark:text-stone-600">/</span>
-        <a href="https://tools.hibbittsdesign.org/" class="text-[15px] text-stone-500 dark:text-stone-400 hover:text-stone-700 dark:hover:text-stone-300">Docsify and Grav Site Tools</a>
-      </nav>
+      <!-- the family bar: the set's home (the tools page) on the left, and who made it, small, on the right -->
+      <div class="family-bar mb-3">
+        <a href="https://tools.hibbittsdesign.org/" class="family-link"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4"/><path d="M14.5 5.5l4 4"/><path d="M12 8l-5 -5l-4 4l5 5"/><path d="M7 8l-1.5 1.5"/><path d="M16 12l5 5l-4 4l-5 -5"/><path d="M16 17l-1.5 1.5"/></svg><span>Docsify and Grav Site Tools</span></a>
+        <a href="https://hibbittsdesign.org/" class="family-by">by <img src="assets/hd-logo.png" width="83" height="178" alt=""><span>HibbittsDesign.org</span></a>
+      </div>
       <div class="flex items-start gap-3.5">
         <div class="w-11 h-11 rounded-[10px] flex items-center justify-center shrink-0 bg-[#ede9f4] dark:bg-[#2a2340] text-teal-700 dark:text-teal-400" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v16H4z"/><path d="M14 4h6v8h-6z"/><path d="M14 15h6v5h-6z"/></svg></div>
         <div>
