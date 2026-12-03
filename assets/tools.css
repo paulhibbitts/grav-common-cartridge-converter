@@ -6,8 +6,8 @@
 .family-link { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: #1d1e1c; text-decoration: none; }
 .family-link svg { color: #5c5e5a; }
 .family-link:hover, .family-link:focus-visible { color: #3d6f9e; }
-/* 16px, the same size as the mark on the Docsify-This home page */
-.family-by { display: inline-flex; align-items: center; gap: 7px; font-size: 16px; color: #73756f; text-decoration: none; }
+/* 16px and the same grey as the mark on the Docsify-This home page (a quiet grey that still meets WCAG AA contrast) */
+.family-by { display: inline-flex; align-items: center; gap: 7px; font-size: 16px; color: #6b6d68; text-decoration: none; }
 .family-by img { height: 18px; width: auto; }
 .family-by span { font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.02em; }
 /* ".org" in regular weight, as in the HibbittsDesign.org graphic (the outer span's underline still runs under it) */
