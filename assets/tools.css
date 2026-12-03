@@ -10,6 +10,8 @@
 .family-by { display: inline-flex; align-items: center; gap: 7px; font-size: 16px; color: #73756f; text-decoration: none; }
 .family-by img { height: 18px; width: auto; }
 .family-by span { font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.02em; }
+/* ".org" in regular weight, as in the HibbittsDesign.org graphic (the outer span's underline still runs under it) */
+.family-by .hd-org { font-weight: 400; text-decoration: none; }
 .family-by:hover, .family-by:focus-visible { color: #3d6f9e; }
 @media (prefers-color-scheme: dark) {
   .family-link { color: #eeefec; }
