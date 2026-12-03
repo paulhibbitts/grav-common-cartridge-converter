@@ -790,5 +790,19 @@ previewBtn.addEventListener('click', async function () {
 });
 </script>
 
+<!-- Google Analytics (GA4, the same property as hibbittsdesign.org): counts visits to this page only, on the live site.
+     It sends page visits, not any files or text you add. -->
+<script>
+  if (location.hostname === 'grav-common-cartridge-converter.hibbittsdesign.org') {
+    var gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-5BW4N72FHR';
+    document.head.appendChild(gaScript);
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-5BW4N72FHR');
+  }
+</script>
 </body>
 </html>
