@@ -61,8 +61,9 @@ The separate `docsify-common-cartridge-converter` repo is being retired; make ch
   commit message as one plain sentence, with no colon.
 - Keep code readable for junior and intermediate developers: plain steps, clear names, brief comments on why
   – plain if/else steps, no `??`, arrow functions or template literals.
-- `assets/shared.css` (also used on hibbittsdesign.org) and `assets/tools.css` (the five Docsify and Grav Site Tools
-  pages) are copies kept the same by hand: after changing one, copy it to the other repos. A page's own styles stay
+- `assets/shared.css` (also used on hibbittsdesign.org) is a copy kept the same by hand: after changing it, copy it to
+  the other repos. The shared tools look, `tools.css`, has one copy, in the grav-converters repo (the tools page);
+  this page links it from tools.hibbittsdesign.org with a `?v=` number, bumped on every page after changing it. A page's own styles stay
   in its `<style>` block.
 - Use en dashes (–), never em dashes, in anything people read, including conversion notes.
 - Say "web server", never a bare "server".
