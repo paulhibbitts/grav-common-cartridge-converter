@@ -1071,7 +1071,7 @@ class CourseHubBuilder
     {
         $deadline = microtime(true) + 90; // 90s total budget for remote image downloads
 
-        foreach ($this->pendingImages as $img) {
+        foreach ($this->pendingImages as $key => $img) {
             $zipPath = $img['pageFolder'] . '/' . $img['filename'];
 
             if ($img['localPath'] !== null) {
@@ -1085,6 +1085,16 @@ class CourseHubBuilder
                 }
                 $data = $this->downloadImage($img['url']);
                 if ($data !== null) {
+                    // an address with no image extension (such as a Canvas equation image) gets one from what was
+                    // downloaded, as Grav and Docsify only show image files with one. Example: w → w.svg
+                    $extension = self::imageExtensionFor($data);
+                    if ($extension !== '' && !self::hasImageExtension($img['filename'])) {
+                        $newName = $img['filename'] . '.' . $extension;
+                        $this->renameImageReference($img['pageFolder'], $img['filename'], $newName);
+                        $img['filename'] = $newName;
+                        $this->pendingImages[$key] = $img;
+                        $zipPath = $img['pageFolder'] . '/' . $newName;
+                    }
                     $this->imageData[$zipPath] = $data;
                 } else {
                     $this->imageFailures++;
@@ -1096,6 +1106,38 @@ class CourseHubBuilder
         if ($this->imageFailures > 0 && microtime(true) >= $deadline) {
             $this->warnings[] = 'Image download time limit reached – some remote images were skipped. Use "Skip image download" to keep remote URLs instead.';
         }
+    }
+
+    // The image extension for downloaded image data, from its first bytes ('' when it isn't one of these)
+    private static function imageExtensionFor(string $data): string
+    {
+        $info = @getimagesizefromstring($data);
+        $extensions = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif', 'image/webp' => 'webp'];
+        if (isset($info['mime']) && isset($extensions[$info['mime']])) {
+            return $extensions[$info['mime']];
+        }
+        if (stripos(substr(ltrim($data), 0, 300), '<svg') !== false) {
+            return 'svg';
+        }
+        return '';
+    }
+
+    private static function hasImageExtension(string $filename): bool
+    {
+        $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+        return in_array($extension, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg', 'bmp', 'ico', 'tiff', 'avif'], true);
+    }
+
+    // Points a page's image at its new file name, in Markdown ![alt](old) and HTML <img src="old">
+    private function renameImageReference(string $pageFolder, string $oldName, string $newName): void
+    {
+        $path = $pageFolder . '/course-page.md';
+        if (!isset($this->files[$path])) {
+            return;
+        }
+        $content = str_replace('](' . $oldName . ')', '](' . $newName . ')', $this->files[$path]);
+        $content = str_replace('src="' . $oldName . '"', 'src="' . $newName . '"', $content);
+        $this->files[$path] = $content;
     }
 
     // Any pendingImage whose data never made it into $imageData failed to resolve (bad or
